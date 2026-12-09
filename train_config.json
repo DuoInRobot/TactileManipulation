@@ -1,0 +1,14 @@
+{
+  "source": "recordings",
+  "cache": "datasets/future_dp_mlp_61_alignment_v1",
+  "output": "outputs/future_dp_mlp_61_alignment_v1",
+  "model_config": "placement_future_dp_mlp/config.json",
+  "data": {"rgb_size":128,"rgb_frames":4,"tactile_steps":32,"state_steps":4,
+           "horizon":16,"action_hz":15.0,"vision_hz":5.0,"max_age_s":0.25,"seed":42},
+  "stages": [{"name":"perception","steps":3000,"lr":0.0001},
+             {"name":"action","steps":10000,"lr":0.0001},
+             {"name":"joint","steps":2000,"lr":0.00001}],
+  "device":"auto", "seed":42, "validate_every":250, "save_every":1000,
+  "max_validation_batches":64,
+  "visual_weights":"~/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth"
+}

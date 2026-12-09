@@ -1,0 +1,10 @@
+{
+  "created": "2026-11-10",
+  "copied_or_adapted_from_sha256": {
+    "placement_contact_ssl_orientation/config.py": "f76b7a30e8065d2adde77bca7e734393e9552a24f5e0450a2b631df4efda9439",
+    "placement_multimodal_dp/encoders.py": "69a46ff5aa063b763676d59258edeca4e643b2535030b7e58b0124735ba76918",
+    "placement_multimodal_dp/geometry.py": "0d367837af55cca0ae386ac16fcc185fe6a8f2b2619605206fdba481fb9e0a74",
+    "placement_multimodal_dp/model.py": "011735caead96407e555f63c643dfa0ef468d65702d435a47124c31269d9e067",
+    "placement_contact_ssl_orientation/model.py": "22df43a40719dc33f2427689c7ccdbe9fe3bfa98e19216d1d903da7c59326f6d"
+  }
+}

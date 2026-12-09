@@ -1,0 +1,793 @@
+{
+  "model": "placement_future_dp_mlp",
+  "date": "2026-11-20",
+  "model_config": {
+    "d_model": 128,
+    "n_heads": 4,
+    "n_layers": 4,
+    "horizon": 16,
+    "state_dim": 7,
+    "tactile_features": 128,
+    "tactile_hidden": 256,
+    "vision_grid": 8,
+    "vision_feature_stride": 16,
+    "tactile_grid": 8,
+    "tactile_downsample": 2,
+    "tactile_queries_vision": true,
+    "dropout": 0.0,
+    "num_train_timesteps": 100,
+    "num_inference_steps": 10,
+    "contact_weight": 0.2,
+    "ready_weight": 1.0,
+    "orientation_weight": 1.0,
+    "orientation_twist_weight": 0.1,
+    "alignment_weight": 1.0,
+    "vision_hz": 5.0,
+    "tactile_hz": 50.0,
+    "control_hz": 15.0,
+    "temporal_gating": true,
+    "difference_window_s": 0.2,
+    "normalize_modality_features": true,
+    "tactile_only_gating": true,
+    "tactile_difference_token": true
+  },
+  "sources": {
+    "placement_future_dp_mlp/model.py": "754bce1db21452199d2be8ba73698e2c3500e996c37c02693678efa60129acdf",
+    "placement_future_dp_mlp/encoders.py": "43ca09f48df735c994073c3ddc62b0abd388f21745d1427822dc3397772d6936",
+    "placement_future_dp_mlp/config.py": "27eb2745ae55b554106eed5d9c83b44709998658b3afd9e9ca21947a29d6ef98",
+    "placement_future_dp_mlp/config.json": "b647b4d7e1f13aeb4e5476def30e800e09087925d9e9138cc70614b37d18bf62",
+    "placement_future_dp_mlp/training.py": "8e69c9d5309aed0b0f5cd23f14405686da7dc15f85dd7017cc060f6749187d2f",
+    "placement_future_dp_mlp/alignment.py": "7e4878bfe7eb7f6fed44a9aae5a62cd1825aae9940f6192bb737fcb16b0e935c",
+    "placement_future_dp_mlp/geometry.py": "0d367837af55cca0ae386ac16fcc185fe6a8f2b2619605206fdba481fb9e0a74",
+    "placement_future_dp_mlp/targets.py": "72a50f9275f880669781857136c43e4237d18cff58aca8c1f34741076985070a"
+  },
+  "nodes": [
+    {
+      "id": "version",
+      "rect": [
+        1590,
+        28,
+        600,
+        58
+      ]
+    },
+    {
+      "id": "vision",
+      "rect": [
+        50,
+        195,
+        650,
+        265
+      ]
+    },
+    {
+      "id": "tactile",
+      "rect": [
+        740,
+        195,
+        790,
+        265
+      ]
+    },
+    {
+      "id": "state",
+      "rect": [
+        1570,
+        195,
+        620,
+        265
+      ]
+    },
+    {
+      "id": "snapshot",
+      "rect": [
+        50,
+        505,
+        2140,
+        90
+      ]
+    },
+    {
+      "id": "contact",
+      "rect": [
+        50,
+        650,
+        570,
+        170
+      ]
+    },
+    {
+      "id": "orientation",
+      "rect": [
+        660,
+        650,
+        870,
+        170
+      ]
+    },
+    {
+      "id": "release_branch",
+      "rect": [
+        1570,
+        650,
+        620,
+        930
+      ]
+    },
+    {
+      "id": "release_inputs",
+      "rect": [
+        1620,
+        765,
+        520,
+        170
+      ]
+    },
+    {
+      "id": "release_concat",
+      "rect": [
+        1620,
+        995,
+        520,
+        100
+      ]
+    },
+    {
+      "id": "release_mlp",
+      "rect": [
+        1620,
+        1150,
+        520,
+        105
+      ]
+    },
+    {
+      "id": "release_probability",
+      "rect": [
+        1620,
+        1320,
+        520,
+        120
+      ]
+    },
+    {
+      "id": "actor_branch",
+      "rect": [
+        50,
+        910,
+        1480,
+        670
+      ]
+    },
+    {
+      "id": "action_query",
+      "rect": [
+        90,
+        980,
+        1400,
+        95
+      ]
+    },
+    {
+      "id": "decoder",
+      "rect": [
+        90,
+        1110,
+        1400,
+        250
+      ]
+    },
+    {
+      "id": "self_attention",
+      "rect": [
+        115,
+        1167,
+        290,
+        99
+      ]
+    },
+    {
+      "id": "visual_attention",
+      "rect": [
+        460,
+        1165,
+        335,
+        75
+      ]
+    },
+    {
+      "id": "tactile_attention",
+      "rect": [
+        460,
+        1265,
+        335,
+        78
+      ]
+    },
+    {
+      "id": "decoder_observation",
+      "rect": [
+        115,
+        1280,
+        290,
+        63
+      ]
+    },
+    {
+      "id": "gating",
+      "rect": [
+        865,
+        1265,
+        290,
+        78
+      ]
+    },
+    {
+      "id": "ffn",
+      "rect": [
+        1215,
+        1178,
+        250,
+        132
+      ]
+    },
+    {
+      "id": "epsilon_head",
+      "rect": [
+        90,
+        1410,
+        420,
+        85
+      ]
+    },
+    {
+      "id": "ddim",
+      "rect": [
+        570,
+        1410,
+        350,
+        85
+      ]
+    },
+    {
+      "id": "future_plan",
+      "rect": [
+        980,
+        1410,
+        510,
+        85
+      ]
+    },
+    {
+      "id": "cache_note",
+      "rect": [
+        50,
+        1620,
+        690,
+        125
+      ]
+    },
+    {
+      "id": "independence_note",
+      "rect": [
+        780,
+        1620,
+        750,
+        125
+      ]
+    },
+    {
+      "id": "scope_note",
+      "rect": [
+        1570,
+        1620,
+        620,
+        125
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "vision_snapshot",
+      "source": "vision",
+      "target": "snapshot",
+      "points": [
+        [
+          375,
+          460
+        ],
+        [
+          375,
+          505
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "tactile_snapshot",
+      "source": "tactile",
+      "target": "snapshot",
+      "points": [
+        [
+          1135,
+          460
+        ],
+        [
+          1135,
+          505
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "state_snapshot",
+      "source": "state",
+      "target": "snapshot",
+      "points": [
+        [
+          1880,
+          460
+        ],
+        [
+          1880,
+          505
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "snapshot_contact",
+      "source": "snapshot",
+      "target": "contact",
+      "points": [
+        [
+          335,
+          595
+        ],
+        [
+          335,
+          650
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "snapshot_orientation",
+      "source": "snapshot",
+      "target": "orientation",
+      "points": [
+        [
+          1095,
+          595
+        ],
+        [
+          1095,
+          650
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "release_inputs_concat",
+      "source": "release_inputs",
+      "target": "release_concat",
+      "points": [
+        [
+          1880,
+          935
+        ],
+        [
+          1880,
+          995
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "release_concat_mlp",
+      "source": "release_concat",
+      "target": "release_mlp",
+      "points": [
+        [
+          1880,
+          1095
+        ],
+        [
+          1880,
+          1150
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "release_mlp_probability",
+      "source": "release_mlp",
+      "target": "release_probability",
+      "points": [
+        [
+          1880,
+          1255
+        ],
+        [
+          1880,
+          1320
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "snapshot_release",
+      "source": "snapshot",
+      "target": "release_branch",
+      "points": [
+        [
+          1880,
+          595
+        ],
+        [
+          1880,
+          650
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "orientation_release",
+      "source": "orientation",
+      "target": "release_inputs",
+      "points": [
+        [
+          1530,
+          735
+        ],
+        [
+          1550,
+          735
+        ],
+        [
+          1550,
+          850
+        ],
+        [
+          1620,
+          850
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "orientation_action",
+      "source": "orientation",
+      "target": "action_query",
+      "points": [
+        [
+          1095,
+          820
+        ],
+        [
+          1095,
+          865
+        ],
+        [
+          1310,
+          865
+        ],
+        [
+          1310,
+          980
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "contact_actor",
+      "source": "contact",
+      "target": "actor_branch",
+      "points": [
+        [
+          335,
+          820
+        ],
+        [
+          335,
+          910
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "snapshot_actor",
+      "source": "snapshot",
+      "target": "actor_branch",
+      "points": [
+        [
+          50,
+          550
+        ],
+        [
+          24,
+          550
+        ],
+        [
+          24,
+          1010
+        ],
+        [
+          50,
+          1010
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "query_self",
+      "source": "action_query",
+      "target": "self_attention",
+      "points": [
+        [
+          260,
+          1075
+        ],
+        [
+          260,
+          1098
+        ],
+        [
+          104,
+          1098
+        ],
+        [
+          104,
+          1158
+        ],
+        [
+          260,
+          1158
+        ],
+        [
+          260,
+          1167
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "self_visual",
+      "source": "self_attention",
+      "target": "visual_attention",
+      "points": [
+        [
+          405,
+          1203
+        ],
+        [
+          460,
+          1203
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "observed_vision",
+      "source": "decoder_observation",
+      "target": "visual_attention",
+      "points": [
+        [
+          405,
+          1294
+        ],
+        [
+          425,
+          1294
+        ],
+        [
+          425,
+          1224
+        ],
+        [
+          460,
+          1224
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "observed_tactile",
+      "source": "decoder_observation",
+      "target": "tactile_attention",
+      "points": [
+        [
+          405,
+          1304
+        ],
+        [
+          460,
+          1304
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "observed_gate",
+      "source": "decoder_observation",
+      "target": "gating",
+      "points": [
+        [
+          405,
+          1330
+        ],
+        [
+          429,
+          1330
+        ],
+        [
+          429,
+          1350
+        ],
+        [
+          1008,
+          1350
+        ],
+        [
+          1008,
+          1343
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "visual_fusion",
+      "source": "visual_attention",
+      "target": "ffn",
+      "points": [
+        [
+          795,
+          1203
+        ],
+        [
+          1215,
+          1203
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "tactile_fusion",
+      "source": "tactile_attention",
+      "target": "ffn",
+      "points": [
+        [
+          795,
+          1304
+        ],
+        [
+          830,
+          1304
+        ],
+        [
+          830,
+          1247
+        ],
+        [
+          1215,
+          1247
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "gate_ffn",
+      "source": "gating",
+      "target": "ffn",
+      "points": [
+        [
+          1155,
+          1304
+        ],
+        [
+          1185,
+          1304
+        ],
+        [
+          1185,
+          1285
+        ],
+        [
+          1215,
+          1285
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "decoder_head",
+      "source": "ffn",
+      "target": "epsilon_head",
+      "points": [
+        [
+          1340,
+          1310
+        ],
+        [
+          1340,
+          1384
+        ],
+        [
+          300,
+          1384
+        ],
+        [
+          300,
+          1410
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "head_ddim",
+      "source": "epsilon_head",
+      "target": "ddim",
+      "points": [
+        [
+          510,
+          1452.5
+        ],
+        [
+          570,
+          1452.5
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "ddim_plan",
+      "source": "ddim",
+      "target": "future_plan",
+      "points": [
+        [
+          920,
+          1452.5
+        ],
+        [
+          980,
+          1452.5
+        ]
+      ],
+      "dashed": false
+    },
+    {
+      "id": "ddim_loop",
+      "source": "ddim",
+      "target": "action_query",
+      "points": [
+        [
+          745,
+          1410
+        ],
+        [
+          745,
+          1398
+        ],
+        [
+          1510,
+          1398
+        ],
+        [
+          1510,
+          1027
+        ],
+        [
+          1490,
+          1027
+        ]
+      ],
+      "dashed": true
+    }
+  ],
+  "text_bounds_check": "passed",
+  "outputs": [
+    "future_dp_mlp_architecture.svg",
+    "future_dp_mlp_architecture.png",
+    "future_dp_mlp_architecture.pdf"
+  ]
+}

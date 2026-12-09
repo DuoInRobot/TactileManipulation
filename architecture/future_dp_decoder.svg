@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="738" viewBox="0 0 1500 738" role="img" aria-labelledby="ttl desc"><title id="ttl">动作解码器：两种查询读取同一组视觉特征</title><desc id="desc">动作生成逐位置视觉响应。接触条件满足时，最新 GRU 特征读取视觉并广播，其他样本在融合处填零。两路独立归一化后拼接。</desc><defs><marker id="m49626E" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#49626E"/></marker><marker id="m216582" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#216582"/></marker><marker id="m006F64" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006F64"/></marker><marker id="m5C4389" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#5C4389"/></marker><marker id="m965421" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#965421"/></marker><marker id="m142F40" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#142F40"/></marker></defs><g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1500" height="738" rx="0" fill="white" stroke="none" stroke-width="1.5"/>
+<rect x="42" y="32" width="6" height="78" rx="0" fill="#006F64" stroke="none" stroke-width="1.5"/>
+<text x="66" y="56" font-size="17" font-weight="700" text-anchor="start" fill="#006F64">图 2   /   动作解码器</text>
+<text x="64" y="103" font-size="39" font-weight="700" text-anchor="start" fill="#142F40">两种查询读取同一组视觉特征</text>
+<text x="1456" y="64" font-size="18" font-weight="500" text-anchor="end" fill="#49626E">config_contact_switch_ht</text>
+<text x="1456" y="99" font-size="18" font-weight="400" text-anchor="end" fill="#49626E">每个 DDIM 步串联 4 层解码器</text>
+<path d="M42 137H1458" fill="none" stroke="#CBD7DB" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="42" y="183" font-size="17" font-weight="700" text-anchor="start" fill="#006F64">A</text>
+<text x="75" y="184" font-size="24" font-weight="700" text-anchor="start" fill="#142F40">构造查询</text>
+<text x="523" y="183" font-size="17" font-weight="700" text-anchor="start" fill="#006F64">B</text>
+<text x="556" y="184" font-size="24" font-weight="700" text-anchor="start" fill="#142F40">读取视觉</text>
+<text x="1032" y="183" font-size="17" font-weight="700" text-anchor="start" fill="#006F64">C</text>
+<text x="1065" y="184" font-size="24" font-weight="700" text-anchor="start" fill="#142F40">融合与更新</text>
+<rect x="42" y="218" width="396" height="139" rx="9" fill="#F5F2FA" stroke="none" stroke-width="1.5"/>
+<text x="62" y="254" font-size="23" font-weight="700" text-anchor="start" fill="#5C4389">16 个未来动作 token</text>
+<rect x="64" y="272" width="15.5" height="13" rx="2" fill="#9277B5" stroke="none" stroke-width="1.5"/>
+<rect x="84.4" y="272" width="15.5" height="13" rx="2" fill="#9277B5" stroke="none" stroke-width="1.5"/>
+<rect x="104.8" y="272" width="15.5" height="13" rx="2" fill="#9277B5" stroke="none" stroke-width="1.5"/>
+<rect x="125.19999999999999" y="272" width="15.5" height="13" rx="2" fill="#9277B5" stroke="none" stroke-width="1.5"/>
+<rect x="145.6" y="272" width="15.5" height="13" rx="2" fill="#9277B5" stroke="none" stroke-width="1.5"/>
+<rect x="166" y="272" width="15.5" height="13" rx="2" fill="#9277B5" stroke="none" stroke-width="1.5"/>
+<rect x="186.39999999999998" y="272" width="15.5" height="13" rx="2" fill="#9277B5" stroke="none" stroke-width="1.5"/>
+<rect x="206.79999999999998" y="272" width="15.5" height="13" rx="2" fill="#9277B5" stroke="none" stroke-width="1.5"/>
+<rect x="227.2" y="272" width="15.5" height="13" rx="2" fill="#9277B5" stroke="none" stroke-width="1.5"/>
+<rect x="247.6" y="272" width="15.5" height="13" rx="2" fill="#9277B5" stroke="none" stroke-width="1.5"/>
+<rect x="268" y="272" width="15.5" height="13" rx="2" fill="#9277B5" stroke="none" stroke-width="1.5"/>
+<rect x="288.4" y="272" width="15.5" height="13" rx="2" fill="#9277B5" stroke="none" stroke-width="1.5"/>
+<rect x="308.79999999999995" y="272" width="15.5" height="13" rx="2" fill="#9277B5" stroke="none" stroke-width="1.5"/>
+<rect x="329.2" y="272" width="15.5" height="13" rx="2" fill="#9277B5" stroke="none" stroke-width="1.5"/>
+<rect x="349.59999999999997" y="272" width="15.5" height="13" rx="2" fill="#9277B5" stroke="none" stroke-width="1.5"/>
+<rect x="370" y="272" width="15.5" height="13" rx="2" fill="#9277B5" stroke="none" stroke-width="1.5"/>
+<text x="62" y="314" font-size="19" font-weight="400" text-anchor="start" fill="#142F40">带噪动作 + 扩散步 + 未来位置</text>
+<text x="62" y="341" font-size="19" font-weight="400" text-anchor="start" fill="#142F40">+ 当前状态 + 预测姿态修正</text>
+<path d="M438 286h81" fill="none" stroke="#5C4389" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m5C4389)"/>
+<rect x="523" y="218" width="406" height="139" rx="9" fill="#F5F2FA" stroke="none" stroke-width="1.5"/>
+<text x="546" y="253" font-size="23" font-weight="700" text-anchor="start" fill="#5C4389">动作查询视觉</text>
+<text x="546" y="292" font-size="19" font-weight="400" text-anchor="start" fill="#142F40">动作自注意力 + 残差 → 查询 Q</text>
+<text x="546" y="327" font-size="20" font-weight="400" text-anchor="start" fill="#142F40">交叉注意力（Q，Vₜ，Vₜ）</text>
+<rect x="561" y="391" width="331" height="87" rx="8" fill="#EDF5F9" stroke="#C2D9E3" stroke-width="1.5"/>
+<rect x="581" y="410" width="8" height="8" rx="1" fill="#4C8DA7" stroke="none" stroke-width="1.5"/>
+<rect x="591" y="410" width="8" height="8" rx="1" fill="#8CB6C7" stroke="none" stroke-width="1.5"/>
+<rect x="601" y="410" width="8" height="8" rx="1" fill="#6BA1B7" stroke="none" stroke-width="1.5"/>
+<rect x="611" y="410" width="8" height="8" rx="1" fill="#4C8DA7" stroke="none" stroke-width="1.5"/>
+<rect x="581" y="420" width="8" height="8" rx="1" fill="#8CB6C7" stroke="none" stroke-width="1.5"/>
+<rect x="591" y="420" width="8" height="8" rx="1" fill="#6BA1B7" stroke="none" stroke-width="1.5"/>
+<rect x="601" y="420" width="8" height="8" rx="1" fill="#4C8DA7" stroke="none" stroke-width="1.5"/>
+<rect x="611" y="420" width="8" height="8" rx="1" fill="#8CB6C7" stroke="none" stroke-width="1.5"/>
+<rect x="581" y="430" width="8" height="8" rx="1" fill="#6BA1B7" stroke="none" stroke-width="1.5"/>
+<rect x="591" y="430" width="8" height="8" rx="1" fill="#4C8DA7" stroke="none" stroke-width="1.5"/>
+<rect x="601" y="430" width="8" height="8" rx="1" fill="#8CB6C7" stroke="none" stroke-width="1.5"/>
+<rect x="611" y="430" width="8" height="8" rx="1" fill="#6BA1B7" stroke="none" stroke-width="1.5"/>
+<rect x="581" y="440" width="8" height="8" rx="1" fill="#4C8DA7" stroke="none" stroke-width="1.5"/>
+<rect x="591" y="440" width="8" height="8" rx="1" fill="#8CB6C7" stroke="none" stroke-width="1.5"/>
+<rect x="601" y="440" width="8" height="8" rx="1" fill="#6BA1B7" stroke="none" stroke-width="1.5"/>
+<rect x="611" y="440" width="8" height="8" rx="1" fill="#4C8DA7" stroke="none" stroke-width="1.5"/>
+<text x="638" y="426" font-size="21" font-weight="700" text-anchor="start" fill="#216582">共享视觉记忆 Vₜ</text>
+<text x="638" y="455" font-size="17" font-weight="400" text-anchor="start" fill="#49626E">两路的键和值（K、V）</text>
+<path d="M730 391v-30" fill="none" stroke="#216582" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m216582)"/>
+<path d="M730 478v32" fill="none" stroke="#216582" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m216582)"/>
+<rect x="42" y="515" width="396" height="138" rx="9" fill="#EDF6F2" stroke="none" stroke-width="1.5"/>
+<text x="62" y="550" font-size="23" font-weight="700" text-anchor="start" fill="#006F64">最新触觉表示 hₜ</text>
+<text x="62" y="584" font-size="20" font-weight="400" text-anchor="start" fill="#142F40">接触头 → 接触概率 p</text>
+<path d="M62 602h355" fill="none" stroke="#C9DFD7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="62" y="631" font-size="19" font-weight="600" text-anchor="start" fill="#006F64">开启条件：有触觉样本且 p > 0.5</text>
+<path d="M438 581h81" fill="none" stroke="#006F64" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m006F64)"/>
+<text x="479" y="567" font-size="16" font-weight="600" text-anchor="middle" fill="#006F64">开启</text>
+<rect x="523" y="515" width="406" height="138" rx="9" fill="#EDF6F2" stroke="none" stroke-width="1.5"/>
+<text x="546" y="550" font-size="23" font-weight="700" text-anchor="start" fill="#006F64">触觉查询视觉</text>
+<text x="546" y="585" font-size="20" font-weight="400" text-anchor="start" fill="#142F40">交叉注意力（hₜ，Vₜ，Vₜ）</text>
+<text x="546" y="621" font-size="19" font-weight="400" text-anchor="start" fill="#142F40">单个响应广播到 16 个动作位置</text>
+<path d="M929 286h54v46h46" fill="none" stroke="#5C4389" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m5C4389)"/>
+<path d="M929 581h54v-119h46" fill="none" stroke="#006F64" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m006F64)"/>
+<rect x="1032" y="245" width="426" height="259" rx="9" fill="#F5F8F8" stroke="#CBD7DB" stroke-width="1.5"/>
+<text x="1055" y="282" font-size="24" font-weight="700" text-anchor="start" fill="#142F40">双路融合</text>
+<rect x="1057" y="305" width="8" height="20" rx="2" fill="#5C4389" stroke="none" stroke-width="1.5"/>
+<text x="1077" y="323" font-size="19" font-weight="600" text-anchor="start" fill="#5C4389">动作响应</text>
+<text x="1183" y="323" font-size="19" font-weight="400" text-anchor="start" fill="#142F40">→  LayerNorm</text>
+<rect x="1057" y="337" width="8" height="20" rx="2" fill="#006F64" stroke="none" stroke-width="1.5"/>
+<text x="1077" y="355" font-size="19" font-weight="600" text-anchor="start" fill="#006F64">触觉响应</text>
+<text x="1183" y="355" font-size="19" font-weight="400" text-anchor="start" fill="#142F40">→  LayerNorm</text>
+<path d="M1056 375h377" fill="none" stroke="#CBD7DB" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1056" y="409" font-size="20" font-weight="400" text-anchor="start" fill="#142F40">拼接 → 线性投影（256 → 128）</text>
+<text x="1056" y="444" font-size="19" font-weight="400" text-anchor="start" fill="#142F40">残差连接 → 前馈网络 + 残差</text>
+<text x="1056" y="479" font-size="17" font-weight="400" text-anchor="start" fill="#49626E">触觉支路关闭时，该路在拼接处填零。</text>
+<path d="M1245 504v32" fill="none" stroke="#5C4389" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m5C4389)"/>
+<rect x="1032" y="540" width="426" height="113" rx="9" fill="#F5F2FA" stroke="none" stroke-width="1.5"/>
+<text x="1055" y="580" font-size="23" font-weight="700" text-anchor="start" fill="#5C4389">第 4 层输出 → 噪声预测 ε</text>
+<text x="1055" y="620" font-size="20" font-weight="400" text-anchor="start" fill="#142F40">DDIM 据此更新整段 16 × 6 轨迹</text>
+<path d="M42 681H1458" fill="none" stroke="#CBD7DB" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="42" y="714" font-size="17" font-weight="700" text-anchor="start" fill="#006F64">每次规划</text>
+<text x="145" y="714" font-size="18" font-weight="400" text-anchor="start" fill="#49626E">每层的触觉引导响应只计算一次。</text>
+<text x="790" y="714" font-size="17" font-weight="700" text-anchor="start" fill="#5C4389">每次去噪</text>
+<text x="895" y="714" font-size="18" font-weight="400" text-anchor="start" fill="#49626E">随动作序列更新，重新计算动作查询与视觉响应。</text>
+</g></svg>
