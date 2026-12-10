@@ -1,0 +1,22 @@
+{
+  "hidden_dim": 128,
+  "tactile_size": 16,
+  "tactile_features": 32,
+  "gamma": 0.99,
+  "tau": 0.005,
+  "learning_rate": 0.0003,
+  "initial_alpha": 0.01,
+  "target_entropy": -6.0,
+  "log_std_min": -5.0,
+  "log_std_max": 0.0,
+  "initial_log_std": -3.0,
+  "batch_size": 64,
+  "replay_capacity": 5000,
+  "learning_starts": 128,
+  "sync_every_updates": 10,
+  "grad_clip": 10.0,
+  "max_translation_m": 0.005,
+  "max_rotation_rad": 0.05,
+  "base_noise_seed": 42,
+  "seed": 42
+}

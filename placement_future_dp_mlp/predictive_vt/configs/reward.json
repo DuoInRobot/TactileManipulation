@@ -1,0 +1,5 @@
+{
+  "success_reward": 1.0,
+  "failure_reward": -1.0,
+  "time_penalty_per_second": 0.02
+}

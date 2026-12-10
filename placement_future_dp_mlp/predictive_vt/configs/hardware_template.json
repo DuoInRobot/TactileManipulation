@@ -1,0 +1,22 @@
+{
+  "enabled": false,
+  "backend_name": null,
+  "endpoint": null,
+  "control_hz": 20.0,
+  "robot_base_frame": null,
+  "tcp_frame": null,
+  "shear_units": null,
+  "shear_axis_convention": null,
+  "normalization_id": null,
+  "success_definition": null,
+  "reset_strategy": null,
+  "intervention_source": null,
+  "max_observation_age_s": null,
+  "acknowledgement_timeout_s": null,
+  "workspace_min_m": null,
+  "workspace_max_m": null,
+  "max_command_translation_m": null,
+  "max_command_rotation_rad": null,
+  "validated_residual_translation_m": null,
+  "validated_residual_rotation_rad": null
+}

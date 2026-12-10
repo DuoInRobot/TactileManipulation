@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="640" viewBox="0 0 1320 640" role="img" aria-labelledby="title desc">
+  <title id="title">双指剪切力图 + ACT + Event</title>
+  <desc id="desc">视觉和本体生成二十步基础动作。双指剪切历史产生五步残差和沿时间共享的动作维门控。修正后再做时间集成。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#546773"/></marker>
+    <style>
+      text {font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#1c3442}
+      .title {font-size:36px;font-weight:700} .head {font-size:23px;font-weight:700}
+      .body {font-size:19px} .note {font-size:16px;fill:#536873}
+      .route {fill:none;stroke:#546773;stroke-width:2;marker-end:url(#arrow)}
+      .act {fill:#eaf2fa} .event {fill:#e5f4ef} .result {fill:#f3eff8}
+    </style>
+  </defs>
+  <rect width="1320" height="640" fill="white"/>
+  <text x="42" y="65" class="title">双指剪切力图 + ACT + Event</text>
+  <text x="43" y="104" class="body">视觉和本体生成基础动作段，指尖剪切历史修正最靠近当前时刻的五步。</text>
+  <path d="M42 131H1278" stroke="#bfcfd3"/>
+  <rect x="42" y="171" width="253" height="95" rx="9" class="act"/>
+  <text x="60" y="208" class="head">当前 RGB 与本体</text><text x="60" y="241" class="body">多路相机、机械臂状态</text>
+  <path d="M295 218H340" class="route"/>
+  <rect x="344" y="171" width="543" height="95" rx="9" class="act"/>
+  <text x="365" y="208" class="head">ACT · CVAE–Transformer</text>
+  <text x="365" y="241" class="body">训练时从专家动作编码潜变量；推理时取零先验均值</text>
+  <path d="M887 218H973" class="route"/>
+  <rect x="42" y="340" width="253" height="167" rx="9" class="event"/>
+  <text x="61" y="380" class="head">左右指剪切力图</text>
+  <text x="61" y="419" class="body">4 帧 × 2 指 → 共享 CNN</text>
+  <text x="61" y="454" class="body">逐帧按左、右拼接</text>
+  <text x="61" y="486" class="note">Z · 4 × 128</text>
+  <path d="M295 423H317V353H340" class="route"/>
+  <path d="M317 423V492H340" class="route"/>
+  <rect x="344" y="299" width="301" height="108" rx="9" class="event"/>
+  <text x="363" y="335" class="head">每个动作维的门控 g</text>
+  <text x="363" y="367" class="body">末帧减首帧，拼接差的模长</text>
+  <text x="363" y="393" class="note">MLP → sigmoid · 7 维</text>
+  <rect x="344" y="439" width="301" height="108" rx="9" class="event"/>
+  <text x="363" y="476" class="head">候选残差 R</text>
+  <text x="363" y="507" class="body">展平全部四帧特征</text>
+  <text x="363" y="533" class="note">MLP → 5 × 7</text>
+  <path d="M645 353H672V396H702" class="route"/><path d="M645 493H672V450H702" class="route"/>
+  <rect x="706" y="369" width="181" height="107" rx="9" class="event"/>
+  <text x="724" y="409" class="head">U = g ⊙ R</text>
+  <text x="724" y="445" class="note">门控沿 5 步广播</text>
+  <path d="M887 423H973" class="route"/>
+  <rect x="977" y="171" width="301" height="305" rx="9" class="result"/>
+  <text x="996" y="211" class="head">20 步动作段</text>
+  <text x="996" y="249" class="body">基础动作 A · 20 × 7</text>
+  <path d="M997 275H1258" stroke="#cdbfd9"/>
+  <text x="996" y="315" class="head">前 5 步</text><text x="1112" y="315" class="body">A + U</text>
+  <text x="996" y="357" class="head">后 15 步</text><text x="1112" y="357" class="body">A</text>
+  <rect x="997" y="390" width="64" height="17" rx="3" fill="#158471"/>
+  <rect x="1065" y="390" width="192" height="17" rx="3" fill="#849bb7"/>
+  <text x="996" y="448" class="note">在归一化动作空间完成修正</text>
+  <path d="M1128 476V504" class="route"/>
+  <text x="1128" y="539" text-anchor="middle" class="body">时间集成 → 反归一化 → 当前命令</text>
+  <path d="M42 575H1278" stroke="#bfcfd3"/>
+  <text x="42" y="611" class="body">联合训练：有效专家动作的掩码 L1 + 10 × KL</text>
+  <text x="1278" y="610" text-anchor="end" class="note">图中采用默认 20 Hz、20 步、7 维动作。</text>
+</svg>

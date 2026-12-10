@@ -1,0 +1,22 @@
+# Local Python state
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Experiment outputs and local credentials
+runs/
+datasets/
+checkpoints/
+*.pt
+*.pth
+.env
+.env.*
+!.env.example

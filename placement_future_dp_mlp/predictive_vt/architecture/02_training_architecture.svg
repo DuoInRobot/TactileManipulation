@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1440" height="980" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1440 980" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1440" height="980"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-980)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1440" height="980" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="35" y="926" style="font-family: Microsoft YaHei; font-weight: bold; font-size: 30px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,1852) scale(1,-1)">训练架构 / 20 Hz 示范 → 异步在线残差 SAC</text>
+			<text x="35" y="893" style="font-family: Microsoft YaHei; font-size: 17px;fill: rgb(34%,41%,48%); stroke:none;" transform="translate(0,1786) scale(1,-1)">DP 离线训练、在线 RL 与纯部署分别使用明确入口；当前 CLI 均不连接机器人。</text>
+			<rect x="30" y="585" width="1380" height="270" rx="16" ry="16" style="stroke: rgb(14%,38%,65%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(94%,96%,98%); fill-rule: evenodd;"/>
+			<text x="54" y="821" style="font-family: Microsoft YaHei; font-weight: bold; font-size: 22px;fill: rgb(14%,38%,65%); stroke:none;" transform="translate(0,1642) scale(1,-1)">Stage 1  原 DP 离线训练：20 Hz 数据，不按规划请求频率降采样</text>
+			<rect x="60" y="660" width="280" height="120" rx="12" ry="12" style="stroke: rgb(14%,38%,65%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="76" y="751" style="font-family: Microsoft YaHei; font-weight: bold; font-size: 19px;fill: rgb(14%,38%,65%); stroke:none;" transform="translate(0,1502) scale(1,-1)">示范与真实未来标签</text>
+			<text x="76" y="723" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,1446) scale(1,-1)">RGB + Proprio → 模型输入</text>
+			<text x="76" y="698" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,1396) scale(1,-1)">动作间隔 50 ms / 16 步</text>
+			<text x="76" y="673" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,1346) scale(1,-1)">未来触觉仅用于监督</text>
+			<rect x="385" y="660" width="310" height="120" rx="12" ry="12" style="stroke: rgb(14%,38%,65%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="401" y="751" style="font-family: Microsoft YaHei; font-weight: bold; font-size: 19px;fill: rgb(14%,38%,65%); stroke:none;" transform="translate(0,1502) scale(1,-1)">预测式条件 DP</text>
+			<text x="401" y="723" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,1446) scale(1,-1)">Vision / Proprio / Predictor</text>
+			<text x="401" y="698" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,1396) scale(1,-1)">Fusion / DiT</text>
+			<text x="401" y="673" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,1346) scale(1,-1)">默认 hidden=128 / layers=4</text>
+			<rect x="740" y="660" width="305" height="120" rx="12" ry="12" style="stroke: rgb(14%,38%,65%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="756" y="751" style="font-family: Microsoft YaHei; font-weight: bold; font-size: 19px;fill: rgb(14%,38%,65%); stroke:none;" transform="translate(0,1502) scale(1,-1)">联合监督损失</text>
+			<text x="756" y="723" style="font-family: Microsoft YaHei; font-size: 17px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,1446) scale(1,-1)">动作扩散：epsilon MSE</text>
+			<text x="756" y="698" style="font-family: Microsoft YaHei; font-size: 17px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,1396) scale(1,-1)">未来触觉：Smooth L1</text>
+			<text x="756" y="673" style="font-family: Microsoft YaHei; font-size: 17px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,1346) scale(1,-1)">固定有符号目标编码器</text>
+			<rect x="1090" y="660" width="280" height="120" rx="12" ry="12" style="stroke: rgb(14%,38%,65%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="1106" y="751" style="font-family: Microsoft YaHei; font-weight: bold; font-size: 19px;fill: rgb(14%,38%,65%); stroke:none;" transform="translate(0,1502) scale(1,-1)">Stage 1 Checkpoint</text>
+			<text x="1106" y="723" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,1446) scale(1,-1)">保存训练集归一化</text>
+			<text x="1106" y="698" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,1396) scale(1,-1)">原基础权重继续兼容</text>
+			<text x="1106" y="673" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,1346) scale(1,-1)">在线阶段全部冻结</text>
+			<path d="M 340,720 L 385,720 Z" style="stroke: rgb(14%,38%,65%); stroke-linecap: butt; stroke-width: 2.1;"/>
+			<polygon points="385 720, 375 715.5, 375 724.5" style="stroke: rgb(14%,38%,65%); stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,65%); fill-rule: evenodd;"/>
+			<path d="M 695,720 L 740,720 Z" style="stroke: rgb(14%,38%,65%); stroke-linecap: butt; stroke-width: 2.1;"/>
+			<polygon points="740 720, 730 715.5, 730 724.5" style="stroke: rgb(14%,38%,65%); stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,65%); fill-rule: evenodd;"/>
+			<path d="M 1045,720 L 1090,720 Z" style="stroke: rgb(14%,38%,65%); stroke-linecap: butt; stroke-width: 2.1;"/>
+			<polygon points="1090 720, 1080 715.5, 1080 724.5" style="stroke: rgb(14%,38%,65%); stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,65%); fill-rule: evenodd;"/>
+			<text x="60" y="615" style="font-family: Microsoft YaHei; font-size: 18px;fill: rgb(14%,38%,65%); stroke:none;" transform="translate(0,1230) scale(1,-1)">离线梯度更新速度由算力决定；20 Hz 是数据的物理时间分辨率。</text>
+			<rect x="30" y="115" width="1380" height="405" rx="16" ry="16" style="stroke: rgb(3%,49%,45%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(94%,97%,96%); fill-rule: evenodd;"/>
+			<text x="54" y="486" style="font-family: Microsoft YaHei; font-weight: bold; font-size: 22px;fill: rgb(3%,49%,45%); stroke:none;" transform="translate(0,972) scale(1,-1)">Stage 2  在线 RL：控制采集 20 Hz，Learner 默认最多约 8 次更新/秒</text>
+			<rect x="60" y="335" width="300" height="115" rx="12" ry="12" style="stroke: rgb(3%,49%,45%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="76" y="421" style="font-family: Microsoft YaHei; font-weight: bold; font-size: 19px;fill: rgb(3%,49%,45%); stroke:none;" transform="translate(0,842) scale(1,-1)">统一控制链 / Collector</text>
+			<text x="76" y="393" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,786) scale(1,-1)">异步 DP + 缓存 + Event</text>
+			<text x="76" y="368" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,736) scale(1,-1)">最新触觉 / 实际确认命令</text>
+			<text x="76" y="343" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,686) scale(1,-1)">下一观测 / 任务奖励</text>
+			<rect x="410" y="335" width="300" height="115" rx="12" ry="12" style="stroke: rgb(72%,43%,12%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="426" y="421" style="font-family: Microsoft YaHei; font-weight: bold; font-size: 19px;fill: rgb(72%,43%,12%); stroke:none;" transform="translate(0,842) scale(1,-1)">Replay Buffer</text>
+			<text x="426" y="393" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,786) scale(1,-1)">每控制周期保存一条经验</text>
+			<text x="426" y="368" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,736) scale(1,-1)">实际残差 + 剩余计划状态</text>
+			<text x="426" y="343" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,686) scale(1,-1)">终止 / 超时 / 接管 / 时间</text>
+			<rect x="760" y="335" width="300" height="115" rx="12" ry="12" style="stroke: rgb(44%,32%,63%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="776" y="421" style="font-family: Microsoft YaHei; font-weight: bold; font-size: 19px;fill: rgb(44%,32%,63%); stroke:none;" transform="translate(0,842) scale(1,-1)">墙钟限速 SAC Learner</text>
+			<text x="776" y="393" style="font-family: Microsoft YaHei; font-size: 15px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,786) scale(1,-1)">默认 8 Hz，可设置 5–10 Hz</text>
+			<text x="776" y="368" style="font-family: Microsoft YaHei; font-size: 15px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,736) scale(1,-1)">每次 batch=64；预热 128 条</text>
+			<text x="776" y="343" style="font-family: Microsoft YaHei; font-size: 15px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,686) scale(1,-1)">无逐动作欠账 / 不追赶突发</text>
+			<rect x="1110" y="335" width="270" height="115" rx="12" ry="12" style="stroke: rgb(14%,38%,65%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="1126" y="421" style="font-family: Microsoft YaHei; font-weight: bold; font-size: 19px;fill: rgb(14%,38%,65%); stroke:none;" transform="translate(0,842) scale(1,-1)">同卡计算仲裁</text>
+			<text x="1126" y="393" style="font-family: Microsoft YaHei; font-size: 15px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,786) scale(1,-1)">DP 与 SAC 提交任务串行</text>
+			<text x="1126" y="368" style="font-family: Microsoft YaHei; font-size: 15px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,736) scale(1,-1)">等待中的规划优先</text>
+			<text x="1126" y="343" style="font-family: Microsoft YaHei; font-size: 15px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,686) scale(1,-1)">不硬抢占正在执行的更新</text>
+			<rect x="60" y="175" width="300" height="95" rx="12" ry="12" style="stroke: rgb(3%,49%,45%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="76" y="241" style="font-family: Microsoft YaHei; font-weight: bold; font-size: 19px;fill: rgb(3%,49%,45%); stroke:none;" transform="translate(0,482) scale(1,-1)">纯部署：相同控制链</text>
+			<text x="76" y="213" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,426) scale(1,-1)">deploy_rl：确定性 Actor</text>
+			<text x="76" y="188" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,376) scale(1,-1)">不构建 Critic / Replay</text>
+			<rect x="410" y="175" width="300" height="95" rx="12" ry="12" style="stroke: rgb(44%,32%,63%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="426" y="241" style="font-family: Microsoft YaHei; font-weight: bold; font-size: 19px;fill: rgb(44%,32%,63%); stroke:none;" transform="translate(0,482) scale(1,-1)">Twin Q + Target Q</text>
+			<text x="426" y="213" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,426) scale(1,-1)">独立于 Actor 的触觉编码器</text>
+			<text x="426" y="188" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,376) scale(1,-1)">Bellman 回归 / Polyak</text>
+			<rect x="760" y="175" width="300" height="95" rx="12" ry="12" style="stroke: rgb(3%,49%,45%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="776" y="241" style="font-family: Microsoft YaHei; font-weight: bold; font-size: 19px;fill: rgb(3%,49%,45%); stroke:none;" transform="translate(0,482) scale(1,-1)">Learner Actor</text>
+			<text x="776" y="213" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,426) scale(1,-1)">优化 alpha·log pi − min Q</text>
+			<text x="776" y="188" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,376) scale(1,-1)">完整参数快照 → 控制侧</text>
+			<rect x="1110" y="175" width="270" height="95" rx="12" ry="12" style="stroke: rgb(44%,32%,63%); stroke-linecap: butt; stroke-width: 1.3; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="1126" y="241" style="font-family: Microsoft YaHei; font-weight: bold; font-size: 19px;fill: rgb(44%,32%,63%); stroke:none;" transform="translate(0,482) scale(1,-1)">自适应温度 alpha</text>
+			<text x="1126" y="213" style="font-family: Microsoft YaHei; font-size: 14px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,426) scale(1,-1)">初始 0.01 / 目标熵 −6</text>
+			<text x="1126" y="188" style="font-family: Microsoft YaHei; font-size: 14px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,376) scale(1,-1)">Actor / Critic 更新无 DP 梯度</text>
+			<path d="M 1370,720 L 1390,720 Z" style="stroke: rgb(14%,38%,65%); stroke-linecap: butt; stroke-width: 2.1; stroke-dasharray: 7, 5;"/>
+			<path d="M 1390,720 L 1390,540 Z" style="stroke: rgb(14%,38%,65%); stroke-linecap: butt; stroke-width: 2.1; stroke-dasharray: 7, 5;"/>
+			<path d="M 1390,540 L 45,540 Z" style="stroke: rgb(14%,38%,65%); stroke-linecap: butt; stroke-width: 2.1; stroke-dasharray: 7, 5;"/>
+			<path d="M 45,540 L 45,470 Z" style="stroke: rgb(14%,38%,65%); stroke-linecap: butt; stroke-width: 2.1; stroke-dasharray: 7, 5;"/>
+			<path d="M 45,470 L 210,470 Z" style="stroke: rgb(14%,38%,65%); stroke-linecap: butt; stroke-width: 2.1; stroke-dasharray: 7, 5;"/>
+			<path d="M 210,470 L 210,450 Z" style="stroke: rgb(14%,38%,65%); stroke-linecap: butt; stroke-width: 2.1; stroke-dasharray: 7, 5;"/>
+			<polygon points="210 450, 205.5 460, 214.5 460" style="stroke: rgb(14%,38%,65%); stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,65%); fill-rule: evenodd;"/>
+			<path d="M 360,395 L 410,395 Z" style="stroke: rgb(72%,43%,12%); stroke-linecap: butt; stroke-width: 2.1;"/>
+			<polygon points="410 395, 400 390.5, 400 399.5" style="stroke: rgb(72%,43%,12%); stroke-linecap: butt; stroke-width: 1; fill: rgb(72%,43%,12%); fill-rule: evenodd;"/>
+			<path d="M 710,395 L 760,395 Z" style="stroke: rgb(44%,32%,63%); stroke-linecap: butt; stroke-width: 2.1;"/>
+			<polygon points="760 395, 750 390.5, 750 399.5" style="stroke: rgb(44%,32%,63%); stroke-linecap: butt; stroke-width: 1; fill: rgb(44%,32%,63%); fill-rule: evenodd;"/>
+			<path d="M 1060,395 L 1110,395 Z" style="stroke: rgb(14%,38%,65%); stroke-linecap: butt; stroke-width: 2.1; stroke-dasharray: 7, 5;"/>
+			<polygon points="1110 395, 1100 390.5, 1100 399.5" style="stroke: rgb(14%,38%,65%); stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,65%); fill-rule: evenodd;"/>
+			<path d="M 850,335 L 850,305 Z" style="stroke: rgb(44%,32%,63%); stroke-linecap: butt; stroke-width: 2.1;"/>
+			<path d="M 850,305 L 560,305 Z" style="stroke: rgb(44%,32%,63%); stroke-linecap: butt; stroke-width: 2.1;"/>
+			<path d="M 560,305 L 560,270 Z" style="stroke: rgb(44%,32%,63%); stroke-linecap: butt; stroke-width: 2.1;"/>
+			<polygon points="560 270, 555.5 280, 564.5 280" style="stroke: rgb(44%,32%,63%); stroke-linecap: butt; stroke-width: 1; fill: rgb(44%,32%,63%); fill-rule: evenodd;"/>
+			<path d="M 910,335 L 910,270 Z" style="stroke: rgb(3%,49%,45%); stroke-linecap: butt; stroke-width: 2.1;"/>
+			<polygon points="910 270, 905.5 280, 914.5 280" style="stroke: rgb(3%,49%,45%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,45%); fill-rule: evenodd;"/>
+			<path d="M 990,335 L 990,305 Z" style="stroke: rgb(44%,32%,63%); stroke-linecap: butt; stroke-width: 2.1;"/>
+			<path d="M 990,305 L 1240,305 Z" style="stroke: rgb(44%,32%,63%); stroke-linecap: butt; stroke-width: 2.1;"/>
+			<path d="M 1240,305 L 1240,270 Z" style="stroke: rgb(44%,32%,63%); stroke-linecap: butt; stroke-width: 2.1;"/>
+			<polygon points="1240 270, 1235.5 280, 1244.5 280" style="stroke: rgb(44%,32%,63%); stroke-linecap: butt; stroke-width: 1; fill: rgb(44%,32%,63%); fill-rule: evenodd;"/>
+			<path d="M 710,222 L 760,222 Z" style="stroke: rgb(3%,49%,45%); stroke-linecap: butt; stroke-width: 2.1; stroke-dasharray: 7, 5;"/>
+			<polygon points="760 222, 750 217.5, 750 226.5" style="stroke: rgb(3%,49%,45%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,45%); fill-rule: evenodd;"/>
+			<path d="M 910,175 L 910,140 Z" style="stroke: rgb(3%,49%,45%); stroke-linecap: butt; stroke-width: 2.1; stroke-dasharray: 7, 5;"/>
+			<path d="M 910,140 L 45,140 Z" style="stroke: rgb(3%,49%,45%); stroke-linecap: butt; stroke-width: 2.1; stroke-dasharray: 7, 5;"/>
+			<path d="M 45,140 L 45,370 Z" style="stroke: rgb(3%,49%,45%); stroke-linecap: butt; stroke-width: 2.1; stroke-dasharray: 7, 5;"/>
+			<path d="M 45,370 L 60,370 Z" style="stroke: rgb(3%,49%,45%); stroke-linecap: butt; stroke-width: 2.1; stroke-dasharray: 7, 5;"/>
+			<polygon points="60 370, 50 365.5, 50 374.5" style="stroke: rgb(3%,49%,45%); stroke-linecap: butt; stroke-width: 1; fill: rgb(3%,49%,45%); fill-rule: evenodd;"/>
+			<text x="40" y="70" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(9%,18%,27%); stroke:none;" transform="translate(0,140) scale(1,-1)">v2 checkpoint：新增计划状态；旧 v1 RL 需从 Stage 1 重新训练。恢复时重新 reset 和规划，不恢复旧动作队列。</text>
+			<text x="40" y="33" style="font-family: Microsoft YaHei; font-size: 16px;fill: rgb(34%,41%,48%); stroke:none;" transform="translate(0,66) scale(1,-1)">启动时等待首个计划；稳态控制不等待 DP 或训练完成。真实机器人仍需显式硬件参数、SDK 对接和连续控制验收。</text>
+		</g>
+	</g>
+</svg>

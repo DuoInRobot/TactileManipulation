@@ -1,0 +1,10 @@
+{
+  "control_hz": 20.0,
+  "planner_hz": 5.0,
+  "execute_steps": 4,
+  "switch_blend_steps": 2,
+  "learner_hz": 8.0,
+  "max_plan_age_s": 0.6,
+  "startup_timeout_s": 10.0,
+  "worker_shutdown_timeout_s": 10.0
+}

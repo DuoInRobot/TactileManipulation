@@ -1,0 +1,20 @@
+{
+  "rgb_hz": 20.0,
+  "left_tactile_hz": 20.0,
+  "right_tactile_hz": 20.0,
+  "proprioception_hz": 20.0,
+  "control_hz": 20.0,
+  "period_s": 0.05,
+  "sensor": "Daimon visuotactile sensor",
+  "tactile_signal": "shear force",
+  "finger_order": ["left", "right"],
+  "shear_component_order": ["shear_x", "shear_y"],
+  "shear_units": null,
+  "shear_axis_convention": null,
+  "camera_names": ["camera_0"],
+  "camera_identifiers_confirmed": false,
+  "model_rgb_size": [128, 128],
+  "native_tactile_shape": null,
+  "timestamp_units": "int64 nanoseconds in one shared clock",
+  "note": "Configuration contract only; connect this to the actual acquisition/controller. Unknown sensor fields must come from metadata."
+}
